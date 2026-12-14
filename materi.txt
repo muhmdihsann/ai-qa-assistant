@@ -1,0 +1,339 @@
+KNOWLEDGE BASE SEMINAR PROPOSAL TUGAS AKHIR
+Judul: Implementasi Machine Learning dengan Benchmarking untuk Prediksi Titik Panas di Indonesia
+Penyusun: Muhamad Ihsan (NIM 2311102077)
+Program Studi: S1 Teknik Informatika, Universitas Telkom Kampus Purwokerto
+Tahap: Seminar Proposal (Bab I sampai Bab III)
+Status: Rancangan Penelitian (Belum Menyajikan Hasil Akhir Bab IV)
+
+ATURAN GAYA JAWAB UNTUK AI Q&A:
+Jawablah seperti mahasiswa yang sedang berbicara sopan, jelas, dan to the point kepada dosen penguji dalam 1 sampai 2 paragraf singkat. Jangan gunakan simbol bintang, tanda pagar, simbol dolar, atau daftar poin kaku.
+
+BAGIAN 1: PEMAHAMAN PENELITIAN
+
+1.1 Gambaran Umum Penelitian
+Penelitian ini merancang kerangka benchmarking empat algoritma Machine Learning dan Deep Learning, yaitu Linear Regression sebagai baseline, MLP, GRU, dan LSTM, untuk memprediksi jumlah titik panas atau hotspot bulan berikutnya (t+1) pada 34 provinsi di Indonesia. Pendekatan yang digunakan adalah peramalan deret waktu multivariat berbasis regresi satu langkah ke depan. Dataset yang digunakan berupa data panel bulanan periode Februari 2012 hingga Desember 2020 sebanyak 107 bulan dengan total 3.638 observasi, hasil penggabungan data titik panas satelit NASA VIIRS dan delapan parameter meteorologi Indonesia. Seluruh alur pemodelan dibangun secara modular menggunakan Python dan Object-Oriented Programming (OOP).
+
+1.2 Tujuan dan Kontribusi Penelitian
+Tujuan penelitian ini ada tiga. Pertama, merancang pipeline pra-pemrosesan dan peramalan deret waktu multivariat dengan sliding window 6 dan 12 bulan secara kronologis tanpa data leakage. Kedua, membandingkan kinerja Linear Regression, MLP, GRU, dan LSTM pada skala asli menggunakan metrik MAE, RMSE, R2, dan WAPE. Ketiga, menentukan kombinasi algoritma dan lookback paling optimal sekaligus membuktikan efektivitas deep learning dibandingkan baseline Linear Regression. Secara teoritis, penelitian ini memberikan bukti empiris benchmarking yang reproduktibel, dan secara praktis menjadi landasan awal sistem pendukung peringatan dini bulanan bagi instansi seperti KLHK, BNPB, dan BMKG.
+
+1.3 Alur Penelitian dan Cara Kerja Sistem
+Alur penelitian dimulai dari studi literatur 20 jurnal (2021-2026), integrasi data NASA VIIRS dan meteorologi Kaggle menjadi 3.638 baris, eksplorasi data, lalu pembagian kronologis (2012-2017 latih, 2018 validasi, 2019-2020 uji) dan pra-pemrosesan anti-leakage di kelas HotspotDataProcessor. Selanjutnya dilakukan pembentukan sliding window 6 dan 12 bulan terpisah per provinsi di kelas TemporalFeatureEngineer, pelatihan dan tuning 26 konfigurasi di tahap validasi untuk memilih 8 model terbaik di kelas HotspotModelBenchmark, pengujian 8 model di data uji pada skala asli di kelas ModelEvaluator, serta visualisasi galat per provinsi di kelas ModelVisualizer. Cara kerjanya sederhana: sistem mengambil riwayat hotspot dan delapan variabel cuaca suatu provinsi selama 6 atau 12 bulan terakhir hingga bulan t tanpa melihat cuaca bulan target t+1, memprosesnya dengan scaler dari data latih, lalu memprediksi jumlah hotspot bulan t+1 dan mengembalikannya ke skala asli non-negatif.
+
+1.4 Ringkasan Lisan (Elevator Pitch)
+Versi 30 Detik:
+Penelitian saya merancang benchmarking empat algoritma yaitu Linear Regression, MLP, GRU, dan LSTM berbasis regresi deret waktu multivariat untuk memprediksi jumlah titik panas bulan berikutnya di 34 provinsi Indonesia. Saya menggunakan data NASA VIIRS dan delapan variabel cuaca periode 2012 sampai 2020 dengan lookback 6 dan 12 bulan secara kronologis tanpa data leakage, lalu mengevaluasinya pada skala asli memakai MAE, RMSE, R2, dan WAPE.
+
+Versi 1 Menit:
+Saya meneliti topik ini karena ingin menghadirkan peramalan jumlah titik panas bulan berikutnya secara nasional di 34 provinsi agar mitigasi kebakaran hutan dan lahan bisa lebih proaktif. Masalahnya, pemantauan satelit saat ini masih reaktif padahal titik panas Indonesia sering melonjak ekstrem hingga lebih dari 18.000 pada 2015 dan 14.000 pada 2019, sementara riset terdahulu masih didominasi klasifikasi biner atau cakupan satu provinsi. Untuk itu, saya menggabungkan data NASA VIIRS dan delapan parameter cuaca periode Februari 2012 sampai Desember 2020 menjadi 3.638 observasi, membagi datanya secara kronologis agar bebas data leakage, lalu membandingkan Linear Regression, MLP, GRU, dan LSTM pada sliding window 6 dan 12 bulan dalam 5 kelas OOP Python dan mengevaluasinya pada skala asli.
+
+Versi 2 Menit:
+Terima kasih atas kesempatannya, Pak/Bu. Penelitian saya berfokus pada peramalan jumlah titik panas bulanan di 34 provinsi Indonesia menggunakan pendekatan multivariate time series forecasting dengan formulasi regresi satu langkah ke depan. Saya meneliti ini karena ingin memberikan landasan awal peringatan dini yang kuantitatif, sebab pemantauan satelit saat ini masih reaktif dan klasifikasi biner menyamakan provinsi dengan 105 titik panas dan provinsi dengan 14.000 titik panas. Data titik panas kita juga menantang karena memiliki skewness 9,69, pencilan ekstrem 13,25 persen, dan 7,61 persen nilai nol. Saya mengintegrasikan data NASA VIIRS dan delapan variabel cuaca periode Februari 2012 hingga Desember 2020 menjadi 3.638 observasi panel. Untuk mencegah data leakage, data dibagi kronologis tanpa diacak yaitu 2012 sampai 2017 untuk latih, 2018 validasi, dan 2019 sampai 2020 untuk uji, dengan seluruh scaler dan transformasi log1p hanya di-fit pada data latih serta tanpa menyertakan cuaca bulan target. Sliding window 6 dan 12 bulan dibentuk terpisah per provinsi, lalu empat model lintas paradigma yaitu Linear Regression, MLP, GRU, dan LSTM diadu lewat 26 percobaan validasi untuk memilih 8 model terbaik yang diuji di skala asli menggunakan MAE, RMSE, R2, dan WAPE dalam arsitektur 5 kelas OOP.
+
+BAGIAN 2: PERTANYAAN UMUM DOSEN PENGUJI
+
+2.1 Mengapa meneliti ini? Emangnya ada masalah apa?
+Saya meneliti ini karena saya ingin menghadirkan pendekatan peramalan jumlah titik panas bulan berikutnya secara kuantitatif di 34 provinsi, supaya upaya mitigasi kebakaran hutan dan lahan bisa lebih proaktif dan tidak hanya menunggu api muncul dulu. Untuk masalahnya sendiri, ada tiga hal utama, Pak/Bu. Pertama, pemantauan satelit sekarang masih bersifat reaktif, padahal data titik panas Indonesia dari 2012 sampai 2020 menunjukkan lonjakan yang sangat ekstrem, dari nol bisa melonjak sampai lebih dari 18.000 titik panas pada 2015 dan 14.000 pada 2019 dengan sebaran data yang sangat miring. Kedua, penelitian terdahulu di Indonesia kebanyakan masih berupa klasifikasi biner atau baru mencakup satu sampai empat provinsi saja, sehingga belum bisa memperkirakan besaran lonjakannya secara nasional. Ketiga, karena tidak ada satu algoritma yang pasti paling bagus di semua kondisi data, belum ada perbandingan atau benchmarking yang adil dan bebas data leakage antara Linear Regression, MLP, GRU, dan LSTM untuk menentukan model yang paling cocok pada data titik panas Indonesia.
+
+2.2 Mengapa memilih judul penelitian ini? Apa maksud judulnya?
+Saya memilih judul Implementasi Machine Learning dengan Benchmarking untuk Prediksi Titik Panas di Indonesia karena mencerminkan tiga inti penelitian saya, Pak/Bu. Pertama, prediksi titik panas di Indonesia menjawab urgensi peramalan kuantitatif lintas 34 provinsi untuk mengantisipasi lonjakan ekstrem seperti tahun 2015 dan 2019. Kedua, Machine Learning digunakan untuk menangkap interaksi non-linear dan efek tunda antara riwayat titik panas dengan delapan variabel cuaca. Ketiga, benchmarking digunakan sesuai prinsip No Free Lunch agar pemilihan model terbaik antara Linear Regression, MLP, GRU, dan LSTM didasarkan pada bukti empiris yang adil, bukan sekadar asumsi. Nama keempat model sengaja tidak ditulis di judul agar tetap ringkas dan sudah dirinci di Abstrak serta Bab I.
+
+2.3 Apa research gap penelitian kamu?
+Research gap penelitian saya terletak pada belum adanya evaluasi komparatif atau benchmarking yang setara untuk peramalan angka jumlah titik panas bulan berikutnya secara nasional di 34 provinsi Indonesia dengan delapan parameter meteorologi lengkap. Berdasarkan tinjauan pustaka saya, penelitian di Indonesia seperti Karurung dan rekan-rekan (2025) masih berupa klasifikasi biner, sedangkan penelitian regresi bulanan seperti Syarifudin dan rekan-rekan (2021) terbatas di Provinsi Riau tanpa suhu dan kelembapan, dan acuan utama saya yaitu Homhuan dan rekan-rekan (2026) baru mencakup 4 provinsi di Thailand Utara menggunakan indeks NDMI dan model Stacked LSTM saja.
+
+2.4 Apa kebaruan atau novelty penelitian kamu?
+Kebaruan penelitian saya bersifat metodologis dan empiris, bukan menciptakan algoritma baru, Pak/Bu. Kebaruannya ada pada penggabungan empat hal sekaligus: memperluas peramalan kuantitatif titik panas bulanan ke skala nasional 34 provinsi dengan delapan variabel cuaca lengkap, membandingkan secara terkontrol lookback 6 bulan dan 12 bulan pada empat paradigma model berbeda, menerapkan protokol anti-data leakage yang ketat, serta mengevaluasi seluruh model pada skala asli memakai metrik WAPE yang tahan nilai nol dalam arsitektur OOP.
+
+2.5 Apa perbedaan penelitian kamu dengan penelitian terdahulu?
+Perbedaannya ada pada empat hal utama, Pak/Bu. Pertama, cakupan wilayah saya mencakup 34 provinsi nasional, bukan lokal satu sampai empat provinsi. Kedua, formulasinya adalah regresi jumlah titik panas bulan berikutnya, bukan klasifikasi kerawanan biner. Ketiga, fitur masukannya memadukan riwayat titik panas dengan delapan parameter meteorologi lengkap. Keempat, saya mengadu empat algoritma lintas paradigma yaitu Linear Regression, MLP, GRU, dan LSTM, tidak hanya memakai satu model saja.
+
+2.6 Mengapa memilih lokasi penelitian di Indonesia dan 34 provinsi?
+Saya memilih Indonesia sebagai lokasi penelitian karena negara kita mengalami karhutla berulang setiap tahun dengan dampak kabut asap lintas wilayah dan keragaman iklim antarprovinsi yang sangat kontras, mulai dari provinsi sangat rawan seperti Kalimantan Tengah dan Riau hingga provinsi yang jarang terjadi titik panas. Sedangkan alasan memakai 34 provinsi adalah karena pada rentang data 2012 sampai 2020, pembagian administratif resmi Indonesia terdiri dari 34 provinsi dan empat provinsi DOB Papua belum terbentuk. Selain itu, menggabungkan 34 provinsi menjadi data panel memberi 2.414 baris data latih yang cukup untuk melatih deep learning, dibandingkan jika dipisah per provinsi yang hanya punya 71 bulan data latih.
+
+2.7 Mengapa menggunakan teori tersebut di Bab II Landasan Teori?
+Saya menggunakan teori peramalan deret waktu multivariat, prinsip No Free Lunch dan model parsimony, teori empat algoritma regresi, serta konsep pra-pemrosesan dan OOP karena seluruh teori tersebut nyambung langsung untuk menjawab masalah dan merancang Bab III, Pak/Bu. Teori karhutla dan meteorologi menjelaskan secara fisik efek tunda cuaca terhadap kekeringan bahan bakar. Teori deret waktu, sliding window, log1p, dan RobustScaler menjawab karakteristik data saya yang punya skewness 9,69 dan 7,61 persen nilai nol. Sementara prinsip No Free Lunch dan model parsimony menjadi dasar ilmiah mengapa saya mengadu baseline Linear Regression melawan MLP, GRU, dan LSTM secara adil.
+
+2.8 Mengapa menggunakan data NASA VIIRS, periode 2012-2020, dan data bulanan?
+Sensor NASA VIIRS dipilih karena memiliki resolusi spasial 375 meter yang lebih tajam dari MODIS, tersedia kontinu secara terbuka di portal DFD Lab CSIS, dan menjadi standar riset karhutla. Rentang Februari 2012 sampai Desember 2020 dipilih karena merupakan irisan penuh yang tersedia antara arsip VIIRS (Januari 2012 belum penuh) dan dataset iklim harian Indonesia di Kaggle, serta sudah mencakup dua anomali kemarau ekstrem besar yaitu 2015 dan 2019. Sedangkan agregasi bulanan dipilih karena meredam derau harian, menangkap efek akumulatif kekeringan biomassa secara lebih stabil, dan ideal untuk perencanaan kesiapsiagaan strategis satu bulan sebelumnya.
+
+2.9 Apa manfaat, kontribusi Informatika, dan keterbatasan penelitianmu?
+Secara teoritis, penelitian ini memperkaya kajian Informatika melalui kerangka benchmarking deret waktu multivariat bebas data leakage berbasis 5 kelas OOP yang reproduktibel. Secara praktis, hasilnya menjadi landasan awal pengembangan sistem peringatan dini bulanan bagi KLHK, BNPB, BMKG, pemerintah daerah, dan masyarakat. Adapun keterbatasannya sesuai Batasan Masalah adalah data berhenti di tahun 2020, belum menyertakan faktor non-iklim seperti kedalaman gambut, tutupan lahan, dan aktivitas manusia, hanya memprediksi satu bulan ke depan (t+1), terbatas pada empat algoritma, dan bukan aplikasi operasional real-time.
+
+BAGIAN 3: PERTANYAAN DATA DAN VARIABEL
+
+3.1 Apa itu hotspot dan apakah sama dengan kebakaran hutan aktual?
+Hotspot atau titik panas adalah piksel citra satelit yang mencatat anomali suhu termal permukaan bumi jauh di atas suhu latar belakang sekitarnya sebagai indikasi awal keberadaan api. Hotspot tidak 100 persen sama dengan kebakaran terverifikasi di lapangan karena bisa saja berasal dari sumber panas industri atau justru tertutup awan tebal, tetapi akumulasi jumlah hotspot bulanan merupakan proksi kuantitatif standar yang berkorelasi kuat dengan eskalasi karhutla. Di sini saya memakai data tabular hasil deteksi aktif VIIRS dari DFD Lab CSIS, bukan mengolah citra raster mentah.
+
+3.2 Bagaimana proses integrasi data dan apa itu data panel?
+Data iklim harian dari Kaggle dipetakan ke 34 provinsi menggunakan file metadata station_detail.csv, diagregasikan menjadi nilai bulanan, lalu digabungkan dengan rekapitulasi hotspot bulanan NASA VIIRS berdasarkan kesesuaian provinsi dan bulan dari Februari 2012 sampai Desember 2020. Hasilnya adalah 34 provinsi dikali 107 bulan sama dengan 3.638 observasi. Struktur ini disebut balanced panel data karena menggabungkan dimensi lintas wilayah (34 provinsi) dan deret waktu (107 bulan) secara seimbang.
+
+3.3 Apa beda variabel endogen, eksogen, dan alasan ilmiah 8 variabel cuaca?
+Variabel endogen adalah riwayat historis dari target itu sendiri yaitu jumlah hotspot bulan-bulan sebelumnya, sedangkan variabel eksogen adalah faktor eksternal yang memengaruhinya yaitu delapan parameter cuaca. Secara fisik, curah hujan (RR) berbanding terbalik dengan kekeringan bahan bakar; suhu minimum, maksimum, dan rata-rata (Tn, Tx, Tavg) serta lama penyinaran matahari (ss) mempercepat penguapan air dari tanah dan vegetasi; kelembapan rendah (RH_avg) mempermudah penyulutan api; dan kecepatan angin maksimum serta rata-rata (ff_x, ff_avg) memasok oksigen dan mempercepat perambatan api. Total ada 11 fitur dinamis (1 hotspot, 8 cuaca, 2 bulan sin dan cos) ditambah 34 fitur statis One-Hot Encoding provinsi sehingga menjadi 45 fitur per langkah waktu.
+
+3.4 Bagaimana menangani missing value dan outlier?
+Di kelas HotspotDataProcessor, pertama dilakukan validasi batas kewajaran fisik cuaca, misalnya kelembapan dibatasi 0 sampai 100 persen, suhu minimum tidak melebihi suhu harian dan maksimum, serta angin maksimum tidak lebih kecil dari angin rata-rata. Nilai kosong diimputasi memakai pola musiman per provinsi yang dihitung khusus dari data latih agar bebas data leakage. Untuk outlier kesalahan sensor cuaca seperti pada kecepatan angin maksimum, dilakukan clipping di persentil 99,5 dari data latih dan penskalaan RobustScaler berbasis median dan IQR. Khusus untuk lonjakan ekstrem pada target hotspot seperti 18.398 di 2015, datanya tidak dihapus karena itu kejadian bencana nyata, melainkan diredam saat pelatihan memakai transformasi log1p.
+
+3.5 Mengapa ada nilai nol (7,61 persen) dan mengapa memakai transformasi log1p?
+Nilai nol adalah kondisi nyata bulan tanpa titik panas seperti saat musim hujan atau di provinsi non-rawan, dan tidak boleh dihapus agar urutan deret waktu tidak terputus. Karena distribusi target sangat miring ke kanan dengan skewness 9,69 yang bisa membuat gradien jaringan saraf jenuh, saya menerapkan transformasi log1p yaitu ln(1+y) dilanjutkan StandardScaler saat pelatihan. Log1p dipilih alih-alih log biasa karena ln(0) tidak terdefinisi sedangkan ln(1+0) sama dengan nol. Saat evaluasi, hasil prediksi dikembalikan ke skala asli dengan batas non-negatif agar tidak ada prediksi titik panas bernilai minus.
+
+BAGIAN 4: PERTANYAAN METODE DAN MACHINE LEARNING
+
+4.1 Mengapa memakai multivariate time series forecasting dan regresi one-step-ahead (t+1)?
+Saya memakai peramalan deret waktu multivariat karena kemunculan hotspot tidak hanya bergantung pada riwayat api sebelumnya, tetapi juga dinamika delapan parameter cuaca yang bekerja dengan efek tunda. Saya memilih formulasi regresi satu langkah ke depan (t+1) alih-alih klasifikasi karena target jumlah hotspot berupa angka kontinu dari 0 sampai 18.398. Jika diklasifikasikan biner, provinsi dengan 105 titik panas akan dianggap sama dengan provinsi yang mengalami kebakaran parah 14.000 titik panas. Dengan regresi, besaran lonjakannya tetap terjaga dan tetap bisa dikonversi ke status siaga jika dibutuhkan.
+
+4.2 Bagaimana cara kerja sliding window 6 dan 12 bulan serta pemisahan per provinsi?
+Sliding window bukan metode pelatihan model, Pak/Bu, melainkan teknik rekayasa fitur untuk mengubah deret waktu bulanan menjadi pasangan input X dan target y bagi supervised learning di partisi latih, validasi, maupun uji. Ilustrasinya pada satu provinsi untuk lookback 6 bulan: sampel pertama memakai data Februari sampai Juli 2012 sebagai input X untuk menebak hotspot Agustus 2012 sebagai target y, lalu bergeser ke Maret sampai Agustus 2012 untuk menebak September 2012, dan seterusnya. Untuk lookback 12 bulan, input X mengambil 12 bulan berturut-turut untuk menebak bulan ke-13. Keduanya dibandingkan karena 6 bulan menangkap peralihan musim dengan fitur lebih ringkas (2.210 sampel latih), sedangkan 12 bulan menangkap satu siklus tahunan penuh namun dimensi fiturnya lebih besar (2.006 sampel latih). Proses ini wajib dilakukan terpisah pada masing-masing 34 provinsi agar baris terakhir suatu provinsi seperti Aceh Desember 2020 tidak tersambung keliru ke awal provinsi lain seperti Bali Februari 2012.
+
+4.3 Apa itu data leakage dan bagaimana cara mencegahnya?
+Data leakage adalah bocornya informasi masa depan ke dalam proses pelatihan model yang membuat hasil evaluasi terlihat bagus secara semu. Saya mencegahnya dengan empat lapis protokol ketat. Pertama, pembagian data dilakukan secara kronologis tanpa pengacakan, yaitu 2012 sampai 2017 untuk latih, 2018 validasi, dan 2019 sampai 2020 uji. Kedua, seluruh imputasi, clipping, RobustScaler, OneHotEncoder, dan transformasi log1p plus StandardScaler hanya di-fit pada data latih lalu diterapkan ke validasi dan uji. Ketiga, data cuaca pada bulan target t+1 tidak dimasukkan sebagai input karena belum terjadi pada saat prediksi dilakukan di bulan t. Keempat, data uji 2019 sampai 2020 dikunci penuh sampai pengujian akhir.
+
+4.4 Jelaskan empat algoritma yang dibandingkan dan mengapa tidak hanya pakai LSTM?
+Keempat algoritma mewakili tiga paradigma berbeda. Linear Regression menerima input 2D tabular dan berfungsi sebagai baseline wajib sesuai prinsip model parsimony untuk mengukur apakah deep learning benar-benar memberi peningkatan akurasi. MLP juga menerima input 2D dan berfungsi menangkap interaksi non-linear antarfitur cuaca ber-lag tanpa memori rekuren, sehingga bisa memisahkan efek non-linearitas dari efek memori urutan. GRU dan LSTM menerima input tensor 3D sekuensial untuk menangkap ketergantungan waktu dan mengatasi vanishing gradient; bedanya, GRU hanya memakai dua gerbang (update dan reset) tanpa cell state terpisah sehingga parameternya lebih ringkas dan tahan overfitting, sedangkan LSTM memakai tiga gerbang (forget, input, output) dan jalur cell state untuk memori jangka panjang. Saya tidak hanya memakai LSTM karena sesuai prinsip No Free Lunch, deep learning belum tentu selalu menang pada data bulanan berukuran menengah. Bahkan jika Linear Regression nanti justru menjadi yang terbaik, itu tetap temuan ilmiah yang sah dan berharga.
+
+4.5 Bagaimana menjamin keadilan benchmarking dan memilih model terbaik?
+Keadilan dijamin dengan memakai partisi data, pra-pemrosesan anti-leakage, random seed 42, skenario lookback, dan metrik skala asli yang sama persis untuk semua model. Pada tahap tuning di data validasi 2018, saya menguji 13 konfigurasi per lookback (1 Linear Regression, 4 MLP, 4 GRU, dan 4 LSTM) sehingga total ada 26 percobaan. Jaringan saraf dilatih maksimal 100 epoch dengan optimizer Adam, EarlyStopping patience 15, ReduceLROnPlateau patience 7, serta menguji fungsi kerugian Huber, MSE, dan MAE. Dari 26 percobaan tersebut, dipilih 1 konfigurasi terbaik per algoritma untuk masing-masing lookback murni berdasarkan Val_RMSE terendah di skala asli (dengan Val_MAE sebagai pemecah seri), sehingga menghasilkan 8 model terbaik untuk diuji sekali di data uji 2019 sampai 2020. Data uji dilarang dipakai memilih hyperparameter agar evaluasi tetap objektif.
+
+BAGIAN 5: PERTANYAAN EVALUASI DAN PENGUJIAN
+
+5.1 Apa fungsi MAE, RMSE, R2, dan WAPE, serta mengapa memakai WAPE bukan MAPE?
+Keempat metrik dihitung pada skala asli jumlah titik panas agar saling melengkapi. MAE mengukur rata-rata kesalahan absolut, misalnya MAE 50 berarti rata-rata meleset 50 titik panas per provinsi per bulan. RMSE mengkuadratkan galat sebelum diakarkan, sehingga menghukum keras kesalahan besar saat terjadi lonjakan kebakaran ekstrem. R2 mengukur proporsi variasi data yang berhasil dijelaskan model dibanding sekadar menebak rata-rata; jika negatif artinya model lebih buruk dari tebakan rata-rata. Sedangkan WAPE membagi total kesalahan absolut dengan total seluruh nilai aktual dikali 100 persen. Saya memilih WAPE menggantikan MAPE karena 7,61 persen data saya bernilai nol; jika memakai MAPE akan terjadi pembagian dengan nol yang membuat hasilnya error atau tak hingga, sedangkan WAPE tetap stabil.
+
+5.2 Bagaimana jika MAE rendah tapi RMSE tinggi, dan bagaimana menentukan peringkat model?
+Jika MAE rendah tetapi RMSE tinggi, artinya model cukup akurat pada bulan-bulan normal tetapi meleset jauh pada beberapa bulan dengan lonjakan kebakaran ekstrem. Oleh karena itu, RMSE menjadi indikator utama ketangguhan terhadap lonjakan ekstrem. Pada tahap pengujian akhir, peringkat model dinilai secara komprehensif dengan mengutamakan RMSE dan WAPE, didukung MAE dan R2, serta dilengkapi rincian galat pada 34 provinsi dan grafik deret waktu pada 4 provinsi rawan yaitu Kalimantan Tengah, Riau, Sumatera Selatan, dan Kalimantan Barat. Jika peringkat RMSE dan WAPE berbeda, trade-off antara akurasi rata-rata dan ketangguhan puncak ekstrem akan dibahas secara analitis di Bab IV.
+
+BAGIAN 6: IMPLEMENTASI TEKNIS DAN OOP
+
+6.1 Mengapa menggunakan Python, VS Code/Jupyter, dan paradigma OOP 5 kelas?
+Python dipilih karena ekosistem pustaka Machine Learning-nya matang seperti Pandas, NumPy, Scikit-learn, dan TensorFlow/Keras, dijalankan lokal di laptop saya (Core i7, RAM 16 GB, NVIDIA RTX). Pendekatan OOP digunakan untuk menjamin enkapsulasi agar parameter hasil fit data latih tersimpan aman bebas data leakage, menjaga modularitas saat mengelola 26 eksperimen, serta menjamin reproducibility dengan random seed 42 dan penyimpanan artefak .joblib serta .keras. Lima kelas yang saya rancang dan alurnya adalah: pertama, HotspotDataProcessor untuk memuat data, validasi fisik, split kronologis, fit pra-pemrosesan khusus data latih, dan inverse transform; kedua, TemporalFeatureEngineer untuk membentuk sliding window 6 dan 12 bulan terpisah per provinsi ke format 2D dan 3D; ketiga, HotspotModelBenchmark untuk melatih dan menyetel 26 konfigurasi di data validasi lalu menyimpan 8 model terbaik; keempat, ModelEvaluator untuk menguji 8 model pada data uji di skala asli dan menghitung galat 34 provinsi; kelima, ModelVisualizer untuk membuat kurva loss, perbandingan metrik, scatter plot, residual plot, dan grafik deret waktu.
+
+BAGIAN 7: 25 PERTANYAAN KRITIS DAN MENJEBAK DOSEN
+
+7.1 Mengapa data berhenti di 2020 dan tidak memakai 2021-2026?
+Karena Februari 2012 hingga Desember 2020 adalah irisan penuh yang tersedia secara terbuka antara dataset iklim Kaggle dan arsip VIIRS DFD Lab CSIS, serta sudah memuat dua kemarau ekstrem besar (2015 dan 2019). Fokus penelitian ini adalah benchmarking metodologi, dan karena kode sudah berbasis OOP, pipeline siap dilatih ulang jika data terbaru tersedia. Jangan pernah bilang: cuma nemu dataset itu di Kaggle.
+
+7.2 Bagaimana menjamin model akurat pada kondisi iklim baru?
+Tidak ada jaminan mutlak pada anomali baru yang lebih ekstrem dari data latih, namun kemampuan generalisasi model diuji secara ketat pada data uji 2019 sampai 2020 yang memuat dua kondisi kontras, yaitu kemarau ekstrem 2019 dan musim basah 2020, dengan kawalan regularisasi Dropout, EarlyStopping, dan Huber Loss.
+
+7.3 Mengapa tidak memasukkan gambut, tutupan lahan, dan aktivitas manusia? Apakah 8 cuaca cukup?
+Delapan parameter cuaca memang bukan satu-satunya pemicu karhutla, tetapi merupakan faktor dinamis utama yang mengatur kekeringan bahan bakar dan perambatan api setiap bulan. Karakteristik dasar antarwilayah sebagian diwakili One-Hot Encoding 34 provinsi, sementara faktor non-iklim dibatasi di luar ruang lingkup agar benchmarking meteorologi fokus dan menjadi saran penelitian lanjutan.
+
+7.4 Apakah hotspot benar-benar bisa diprediksi hanya dari data historis?
+Polanya dapat diperkirakan karena kemunculan hotspot bersifat musiman dan dipengaruhi efek tunda akumulatif dari cuaca bulan-bulan sebelumnya, sebagaimana dibuktikan penelitian Homhuan dan rekan-rekan (2026) serta Syarifudin dan rekan-rekan (2021), meskipun tetap ada batas galat residu dari faktor manusia.
+
+7.5 Bagaimana jika jumlah hotspot bulan berikutnya melonjak ekstrem?
+Lonjakan ekstrem diantisipasi dengan transformasi log1p agar gradien pelatihan stabil, pengujian Huber Loss untuk meredam dominasi pencilan, serta evaluasi RMSE di skala asli. Potensi bias under-prediction ringan dari inverse transform eksponensial akan dianalisis melalui residual plot di Bab IV.
+
+7.6 Mengapa tidak menggunakan Transformer?
+Arsitektur Transformer membutuhkan data urutan yang sangat besar agar mekanisme self-attention bekerja optimal. Karena data latih per provinsi saya hanya 71 bulan, Transformer berisiko tinggi overfitting. Jurnal bertajuk Transformer di Daftar Pustaka hanya saya sitasi untuk teori umum deret waktu, pemisahan endogen-eksogen, dan metrik WAPE.
+
+7.7 Mengapa tidak menggunakan Random Forest atau XGBoost?
+Keduanya sudah sangat dominan dipakai pada studi klasifikasi karhutla sebelumnya, dan model berbasis pohon secara alami kurang mampu melakukan ekstrapolasi di luar rentang nilai target data latih. Fokus benchmarking saya adalah membandingkan baseline linear melawan jaringan saraf feedforward (MLP) dan rekuren (GRU, LSTM).
+
+7.8 Mengapa tidak menggunakan metode klasifikasi?
+Karena target jumlah hotspot berupa angka kontinu dari 0 hingga 18.398. Klasifikasi menghilangkan informasi tingkat keparahan lonjakan, sedangkan output angka dari regresi jauh lebih fleksibel karena tetap bisa dikonversi menjadi status siaga jika dibutuhkan.
+
+7.9 Apakah prediksi jumlah hotspot ini sudah bisa disebut sistem peringatan dini?
+Belum menjadi sistem peringatan dini operasional real-time, Pak/Bu, melainkan landasan awal berupa komponen inti peramalan kuantitatif bulanan yang dapat mendukung pengembangan sistem peringatan dini di masa depan.
+
+7.10 Bagaimana jika hasil prediksi nanti meleset jauh dari kondisi sebenarnya?
+Galat prediksi pada data lingkungan pasti ada dan akan saya bedah melalui residual plot serta analisis galat per provinsi di Bab IV. Selama metodologi bebas data leakage dan objektif, temuan mengenai batas kemampuan prediksi berbasis 8 variabel cuaca tetap valid secara ilmiah.
+
+7.11 Apakah model terbaik pasti merata akurasinya di seluruh 34 provinsi?
+Belum tentu seragam karena skala hotspot tiap provinsi sangat berbeda. Oleh sebab itu, kelas ModelEvaluator dirancang menghitung galat spesifik pada masing-masing 34 provinsi beserta WAPE relatifnya, tidak hanya angka agregat nasional.
+
+7.12 Apakah 3.638 observasi cukup untuk melatih Deep Learning?
+Cukup untuk arsitektur kompak 2 lapis seperti yang saya rancang (MLP 64-32/128-64 dan GRU/LSTM 32-16/64-32) dengan 2.006 sampai 2.210 sampel urutan latih, asalkan dikawal Dropout, EarlyStopping, dan dibandingkan langsung dengan Linear Regression untuk mendeteksi overfitting.
+
+7.13 Bagaimana jika GRU dan LSTM mengalami overfitting?
+Diantisipasi dengan arsitektur kompak 2 lapis, Dropout 0,2 sampai 0,3, EarlyStopping yang memulihkan bobot terbaik, ReduceLROnPlateau, dan pemantauan kurva train versus validation loss. Jika tetap overfit di data uji, Linear Regression atau MLP akan menunjukkannya secara objektif di tabel benchmarking.
+
+7.14 Mengapa validasi hanya 1 tahun (2018) dan uji 2 tahun (2019-2020)?
+Pembagian 66,36 persen latih, 11,21 persen validasi, dan 22,43 persen uji menjaga proporsi ideal deret waktu. Tahun 2018 (408 sampel) sudah mencakup satu siklus musim penuh untuk tuning, sedangkan 2019 sampai 2020 menguji model pada dua kondisi kontras yaitu kemarau ekstrem 2019 dan musim basah 2020.
+
+7.15 Mengapa tidak langsung Deep Learning tanpa Linear Regression?
+Tanpa baseline Linear Regression sesuai prinsip model parsimony, kita tidak punya tolok ukur objektif untuk membuktikan apakah kompleksitas komputasi Deep Learning benar-benar memberikan peningkatan akurasi yang sepadan.
+
+7.16 Bagaimana mengatasi ketidakseimbangan distribusi nilai hotspot?
+Karena ini regresi deret waktu dan bukan klasifikasi, penanganannya bukan memakai SMOTE (yang merusak urutan waktu), melainkan dengan transformasi target log1p plus StandardScaler serta menguji Huber Loss melawan MSE dan MAE.
+
+7.17 Apa kelemahan terbesar penelitian kamu?
+Kelemahan terbesarnya adalah pemodelan baru mengandalkan 8 variabel meteorologi dan riwayat hotspot tanpa faktor non-iklim seperti aktivitas pembukaan lahan, gambut, dan tutupan lahan, serta rentang data yang berhenti di 2020. Namun ini penting sebagai benchmark dasar daya prediksi murni meteorologi.
+
+7.18 Mengapa memakai Huber Loss dengan delta 1,0?
+Karena target sudah melalui StandardScaler (simpangan baku 1), ambang delta 1,0 secara alami memisahkan galat normal dalam satu simpangan baku (dihitung kuadratik) dan galat ekstrem di atasnya (dihitung linear), dan tetap saya adu langsung dengan MSE serta MAE murni.
+
+7.19 Mengapa cuaca bulan target (t+1) tidak dipakai padahal ada di dataset Kaggle?
+Karena pada skenario peramalan nyata di akhir bulan t, cuaca aktual bulan depan (t+1) belum terjadi. Memasukkan cuaca aktual bulan target termasuk data leakage masa depan yang membuat evaluasi tidak realistis.
+
+7.20 Mengapa disebut 8 model terbaik di tahap uji padahal algoritmanya 4?
+Karena masing-masing dari 4 algoritma (Linear Regression, MLP, GRU, LSTM) diuji pada 2 skenario lookback berbeda (6 dan 12 bulan). Dari 26 percobaan tuning di tahap validasi, dipilih 1 konfigurasi terbaik per algoritma per lookback sehingga menjadi 4 dikali 2 sama dengan 8 model terbaik.
+
+7.21 Bagaimana jika nilai R2 di salah satu provinsi ternyata negatif?
+R2 bisa negatif pada provinsi yang hampir selalu bernilai nol karena variasi aktualnya sangat kecil, sehingga kesalahan tebakan sekecil 1 titik panas pun bisa melampaui varians datanya. Karena itu R2 per provinsi harus dibaca bersama MAE dan WAPE.
+
+7.22 Mengapa memakai Cyclic Encoding (sin dan cos) untuk bulan, bukan angka 1 sampai 12?
+Karena bulan bersifat siklus: Desember (12) bersebelahan langsung dengan Januari (1). Jika memakai angka biasa, model menganggap jarak keduanya sangat jauh yaitu 11, padahal secara musim berdekatan. Sinus dan kosinus menjaga kontinuitas siklus tahunan tersebut.
+
+7.23 Mengapa tidak memakai k-fold cross-validation?
+Karena k-fold standar mengacak urutan data sehingga melanggar kausalitas waktu dan memicu data leakage di mana data masa depan ikut melatih model untuk menebak masa lalu.
+
+7.24 Apakah input 2D untuk Linear Regression dan MLP menghilangkan urutan waktu?
+Urutan waktunya tetap tersimpan dalam posisi kolom ber-lag (t-1 sampai t-6 atau t-12), hanya saja tidak diproses secara sekuensial lewat memori internal seperti GRU dan LSTM. Perbedaan representasi 2D versus 3D inilah yang memang diuji.
+
+7.25 Apakah kamu sudah mencoba menjalankan kodingannya?
+Sebagai uji kelayakan teknis, saya sudah membangun prototipe pipeline OOP di laptop untuk memastikan 3.638 observasi dapat diproses bebas data leakage dan keempat model bisa berjalan lancar. Namun saya belum menetapkan hasil akhir maupun pemenang model sebelum rancangan metode ini disetujui di Seminar Proposal.
+
+BAGIAN 8: POLA MENJAWAB PERTANYAAN YANG MENJEBAK
+
+Prinsip utama: jangan langsung membantah dosen, akui keterbatasan dengan sopan, jelaskan alasan metodologisnya, kaitkan dengan batasan penelitian, tawarkan perbaikan, dan jangan mengarang hasil eksperimen.
+
+8.1 Tidak tahu jawaban secara pasti:
+Terima kasih atas pertanyaannya, Pak/Bu. Mohon maaf, untuk detail teknis mengenai hal tersebut saat ini saya belum mempelajarinya secara mendalam. Saya catat sekarang untuk saya pelajari dan konfirmasikan kembali bersama dosen pembimbing.
+
+8.2 Dosen menemukan kelemahan proposal:
+Terima kasih banyak atas koreksinya, Pak/Bu. Benar sekali, hal tersebut memang menjadi keterbatasan pada draf proposal saya saat ini. Saya catat masukan Bapak/Ibu dan akan segera saya perbaiki pada revisi proposal.
+
+8.3 Dosen mempertanyakan pemilihan algoritma:
+Terima kasih masukannya, Pak/Bu. Alasan awal saya memilih Linear Regression, MLP, GRU, dan LSTM adalah untuk mewakili tiga paradigma berbeda yang proporsional dengan ukuran data bulanan saya. Jika Bapak/Ibu menyarankan penyesuaian kandidat algoritma, saya siap mencatat dan mendiskusikannya bersama pembimbing.
+
+8.4 Dosen meminta alasan yang lebih ilmiah:
+Baik Pak/Bu, keputusan ini saya dasarkan pada literatur acuan seperti prinsip model parsimony oleh Jian dan rekan-rekan (2026) serta penggunaan WAPE oleh Homhuan dan rekan-rekan (2026), sekaligus menyesuaikan profil data saya yang memiliki skewness 9,69 dan 7,61 persen nilai nol.
+
+8.5 Dosen meminta bukti hasil eksperimen:
+Mohon izin menjelaskan, Pak/Bu. Karena saat ini masih tahap Seminar Proposal untuk validasi rancangan metode, saya baru melakukan uji kelayakan teknis pipeline. Hasil eksperimen lengkap beserta tabel peringkat dan analisis galat per provinsi akan saya sajikan menyeluruh di Bab IV setelah rancangan disetujui.
+
+8.6 Dosen menyarankan perubahan metode:
+Terima kasih atas saran yang sangat membangun, Pak/Bu. Saya catat usulan tersebut, dan karena pipeline saya dirancang modular berbasis OOP, penyesuaian tersebut memungkinkan untuk diterapkan setelah saya konsultasikan dengan Pembimbing I dan II.
+
+8.7 Dosen mempertanyakan kebaruan penelitian:
+Baik Pak/Bu, izin meluruskan bahwa kebaruan penelitian saya memang bukan pada penciptaan algoritma baru, melainkan kontribusi empiris dan metodologis berupa benchmarking 4 paradigma model pada data panel nasional 34 provinsi yang bebas data leakage.
+
+8.8 Dosen menyatakan metode kurang tepat:
+Terima kasih atas pandangannya, Pak/Bu. Awalnya saya merancang metode tersebut berdasarkan pertimbangan karakteristik data deret waktu saya, namun saya sangat menghargai koreksi Bapak/Ibu dan mohon arahan bagian mana yang paling prioritas untuk saya sesuaikan.
+
+8.9 Dosen mengkritik sumber data:
+Benar Pak/Bu, data sekunder terbuka 2012 sampai 2020 memang terbatas dari sisi keterbaruan tahun dan variabel non-iklim. Saya tetap menggunakannya karena itu merupakan irisan penuh yang terverifikasi lintas 34 provinsi dan sudah memuat kemarau ekstrem 2015 serta 2019. Batasan ini akan saya pertegas di naskah.
+
+8.10 Dosen menanyakan hal yang belum ada di proposal:
+Terima kasih atas pertanyaannya, Pak/Bu. Poin tersebut memang belum saya uraikan secara eksplisit di dalam draf proposal. Akan saya catat untuk ditambahkan penjelasannya secara lebih rinci pada revisi Bab II atau Bab III.
+
+BAGIAN 9: 15 SIMULASI TANYA JAWAB BERTINGKAT
+
+Simulasi 1 (GRU, LSTM, dan Benchmarking):
+Dosen: Mengapa kamu menggunakan GRU dan LSTM?
+Mahasiswa: Karena keduanya adalah jaringan saraf rekuren yang mampu mempelajari ketergantungan urutan waktu pada data deret waktu multivariat sekaligus mengatasi masalah vanishing gradient.
+Dosen: Apa bedanya GRU dan LSTM?
+Mahasiswa: GRU memakai dua gerbang yaitu update dan reset tanpa cell state terpisah sehingga parameternya lebih ringkas, sedangkan LSTM memakai tiga gerbang yaitu forget, input, dan output dengan cell state terpisah untuk memori jangka panjang.
+Dosen: Kalau begitu kenapa tidak pakai LSTM saja?
+Mahasiswa: Karena parameter LSTM lebih banyak sehingga lebih rentan overfitting pada data bulanan berukuran menengah, sehingga perlu benchmarking empiris sesuai prinsip No Free Lunch.
+
+Simulasi 2 (Regresi vs Klasifikasi):
+Dosen: Kenapa pakai regresi, bukan klasifikasi?
+Mahasiswa: Karena target jumlah hotspot berupa angka kontinu dari 0 hingga 18.398, sehingga klasifikasi biner akan menghilangkan informasi besaran lonjakannya.
+Dosen: Bagaimana kalau klasifikasi tiga kelas seperti rendah, sedang, tinggi?
+Mahasiswa: Ambang batas kelas bisa subjektif antarprovinsi, dan kelas tinggi tetap menyamakan 500 titik panas dengan 14.000 titik panas.
+Dosen: Lalu kalau pengguna butuh status bahaya bagaimana?
+Mahasiswa: Output angka regresi tetap bisa dikonversi ke kategori status bahaya jika diperlukan, sedangkan klasifikasi tidak bisa dikembalikan menjadi angka jumlah titik panas.
+
+Simulasi 3 (Data Leakage dan Scaling):
+Dosen: Bagaimana memastikan bebas data leakage?
+Mahasiswa: Dengan membagi data kronologis tanpa diacak, tidak memakai cuaca bulan target t+1, dan mem-fit seluruh pra-pemrosesan hanya pada data latih 2012 sampai 2017.
+Dosen: Kenapa RobustScaler tidak di-fit sebelum split data?
+Mahasiswa: Agar nilai median dan IQR dari tahun uji 2019 sampai 2020 tidak bocor memengaruhi skala data latih.
+Dosen: Bagaimana menjaganya di kode?
+Mahasiswa: Melalui enkapsulasi kelas HotspotDataProcessor, di mana metode fit hanya dipanggil pada data latih lalu metode transform diterapkan pada data validasi dan uji.
+
+Simulasi 4 (Sliding Window dan Lookback):
+Dosen: Apa fungsi sliding window?
+Mahasiswa: Untuk mengubah urutan data bulanan menjadi pasangan input X berupa riwayat 6 atau 12 bulan hingga t dan target y berupa hotspot bulan t+1.
+Dosen: Kenapa membandingkan 6 dan 12 bulan?
+Mahasiswa: Lookback 6 bulan menangkap peralihan musim dengan fitur lebih ringkas, sedangkan 12 bulan menangkap satu siklus tahunan penuh namun dimensi fiturnya lebih besar.
+Dosen: Kenapa tidak menguji 24 bulan sekalian?
+Mahasiswa: Karena data latih per provinsi hanya 71 bulan; lookback 24 bulan akan memotong terlalu banyak sampel latih dan rawan overfitting.
+
+Simulasi 5 (WAPE vs MAPE):
+Dosen: Kenapa memakai WAPE, bukan MAPE?
+Mahasiswa: Karena 7,61 persen observasi di data saya bernilai nol, sehingga MAPE akan error karena pembagian dengan nol.
+Dosen: Bagaimana WAPE mengatasinya?
+Mahasiswa: WAPE membagi total seluruh galat absolut dengan total seluruh nilai aktual, sehingga selama total aktual tidak nol nilainya tetap stabil.
+Dosen: Cukup WAPE saja tanpa RMSE?
+Mahasiswa: Belum cukup, Pak/Bu, karena RMSE mengkuadratkan galat sehingga lebih tajam menilai kegagalan model pada lonjakan kebakaran ekstrem.
+
+Simulasi 6 (Log1p dan Inverse Transform):
+Dosen: Kenapa target Hotspot ditransformasi log1p?
+Mahasiswa: Karena skewness 9,69 dan lonjakan hingga 18.398 bisa membuat gradien jaringan saraf jenuh saat pelatihan.
+Dosen: Kenapa bukan log biasa?
+Mahasiswa: Karena ln(0) tidak terdefinisi, sedangkan ln(1+0) sama dengan nol sehingga nilai nol tetap aman.
+Dosen: Apakah RMSE dihitung pada skala log?
+Mahasiswa: Tidak, Pak/Bu. Semua prediksi dikembalikan dulu ke skala asli dengan pembatasan non-negatif agar galatnya langsung bermakna jumlah titik panas.
+
+Simulasi 7 (Linear Regression Baseline):
+Dosen: Untuk apa Linear Regression kalau hubungannya non-linear?
+Mahasiswa: Sebagai baseline wajib sesuai prinsip model parsimony untuk mengukur apakah deep learning benar-benar memberi peningkatan akurasi.
+Dosen: Bagaimana jika Linear Regression mengalahkan LSTM?
+Mahasiswa: Itu tetap temuan ilmiah yang sah karena membuktikan model sederhana lebih tahan overfitting pada karakteristik data ini.
+Dosen: Apakah Linear Regression juga memakai sliding window?
+Mahasiswa: Ya, fitur ber-lag selama 6 atau 12 bulan diratakan menjadi matriks 2D berisi 100 atau 166 fitur.
+
+Simulasi 8 (Peran MLP):
+Dosen: Buat apa MLP ikut jika sudah ada GRU dan LSTM?
+Mahasiswa: Untuk memisahkan efek non-linearitas (MLP dibanding Linear Regression) dari efek memori sekuensial (GRU dan LSTM dibanding MLP).
+Dosen: Bagaimana arsitektur MLP yang dirancang?
+Mahasiswa: Dua hidden layer dengan 64-32 atau 128-64 neuron, aktivasi ReLU, dropout 0,2 sampai 0,3, dan lapisan keluaran linear.
+Dosen: Kenapa lapisan keluarannya linear, bukan sigmoid?
+Mahasiswa: Karena ini regresi nilai kontinu, bukan klasifikasi probabilitas 0 sampai 1.
+
+Simulasi 9 (Rentang 2012-2020 dan 34 Provinsi):
+Dosen: Kenapa data berhenti di 2020 dan provinsinya 34, bukan 38?
+Mahasiswa: Karena irisan penuh dataset terbuka Kaggle dan NASA VIIRS tersedia pada Februari 2012 hingga Desember 2020, dan saat itu 4 provinsi DOB Papua belum terbentuk.
+Dosen: Kenapa Januari 2012 tidak masuk?
+Mahasiswa: Karena perekaman sensor VIIRS belum tersedia penuh pada Januari 2012.
+Dosen: Apakah rentang itu cukup representatif?
+Mahasiswa: Cukup representatif karena sudah mencakup dua kemarau ekstrem besar yaitu 2015 di data latih dan 2019 di data uji.
+
+Simulasi 10 (26 Percobaan menjadi 8 Model):
+Dosen: Dari mana angka 26 percobaan dan 8 model?
+Mahasiswa: Ada 13 konfigurasi per lookback dikali 2 lookback menjadi 26 percobaan di data validasi 2018, lalu dipilih 1 terbaik per algoritma per lookback menjadi 8 model di data uji.
+Dosen: Apa kriteria memilihnya di tahap validasi?
+Mahasiswa: Murni berdasarkan Val_RMSE terendah pada skala asli dengan Val_MAE sebagai pemecah seri.
+Dosen: Kenapa tidak dipilih dari Test_RMSE?
+Mahasiswa: Agar data uji 2019 sampai 2020 tetap independen dan bebas kebocoran evaluasi.
+
+Simulasi 11 (Data Panel dan Pemisahan Provinsi):
+Dosen: Kenapa 34 provinsi digabung jadi satu model global?
+Mahasiswa: Karena jika dipisah per provinsi, data latih tiap provinsi hanya 71 bulan yang terlalu sedikit untuk deep learning; data panel memberi 2.414 baris latih.
+Dosen: Bagaimana model membedakan Kalimantan Tengah dan DKI Jakarta?
+Mahasiswa: Melalui fitur statis One-Hot Encoding 34 provinsi.
+Dosen: Saat sliding window dibuat, apakah data antarprovinsi digabung?
+Mahasiswa: Tidak, sliding window dibentuk terpisah pada masing-masing provinsi terlebih dahulu baru digabungkan.
+
+Simulasi 12 (Missing Value dan Outlier):
+Dosen: Bagaimana menangani missing value cuaca?
+Mahasiswa: Dengan imputasi musiman per provinsi yang dihitung khusus dari data latih.
+Dosen: Bagaimana jika ada angka angin atau kelembapan tidak masuk akal?
+Mahasiswa: Dilakukan validasi batas fisik cuaca dan clipping persentil 99,5 pada kecepatan angin maksimum dari data latih.
+Dosen: Kenapa outlier target Hotspot tidak di-clipping?
+Mahasiswa: Karena lonjakan ribuan hotspot adalah kejadian bencana nyata yang justru menjadi fokus prediksi.
+
+Simulasi 13 (Implementasi OOP):
+Dosen: Kenapa penelitian analisis data harus pakai OOP?
+Mahasiswa: Untuk enkapsulasi parameter anti-data leakage, modularitas pengelolaan 26 eksperimen, dan menjaga reproducibility kode.
+Dosen: Sebutkan 5 kelas yang dirancang!
+Mahasiswa: HotspotDataProcessor, TemporalFeatureEngineer, HotspotModelBenchmark, ModelEvaluator, dan ModelVisualizer.
+Dosen: Kelas mana yang paling krusial mencegah leakage?
+Mahasiswa: HotspotDataProcessor saat split dan fit scaler di data latih, serta TemporalFeatureEngineer saat memisahkan window per provinsi tanpa cuaca bulan target.
+
+Simulasi 14 (Variabel Cuaca dan Efek Lag):
+Dosen: Kenapa cuaca bulan lalu memengaruhi hotspot bulan depan?
+Mahasiswa: Karena proses pengeringan tanah dan biomassa berlangsung secara akumulatif atau memiliki efek tunda (lag).
+Dosen: Mana yang paling berpengaruh secara teori?
+Mahasiswa: Curah hujan, suhu, dan kelembapan paling menentukan kekeringan bahan bakar, sedangkan angin memengaruhi suplai oksigen dan perambatan api.
+Dosen: Apakah model bisa menangkap pengaruh faktor manusia?
+Mahasiswa: Belum, Pak/Bu, karena faktor antropogenik berada di luar batasan variabel penelitian ini.
+
+Simulasi 15 (Perbedaan dengan Acuan Utama):
+Dosen: Apa bedanya penelitianmu dengan Homhuan dan rekan-rekan (2026)?
+Mahasiswa: Homhuan meneliti 4 provinsi di Thailand Utara memakai indeks NDMI dan Stacked LSTM pada lookback 6 bulan saja.
+Dosen: Lalu apa tambahan dari penelitianmu?
+Mahasiswa: Saya memperluas ke 34 provinsi di Indonesia, memakai riwayat hotspot plus 8 variabel meteorologi lengkap, membandingkan lookback 6 dan 12 bulan, serta mengadu 4 algoritma yaitu Linear Regression, MLP, GRU, dan LSTM.
+Dosen: Apa yang kamu adopsi dari Homhuan?
+Mahasiswa: Formulasi regresi hotspot bulanan, protokol validasi kronologis ketat, dan metrik WAPE yang tahan nilai nol.
